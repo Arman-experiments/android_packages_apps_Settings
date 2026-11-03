@@ -407,11 +407,17 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
         if (!mCanAssumeUdfps) {
             return;
         }
+        hideNavigationBar();
+    }
+
+    private void hideNavigationBar() {
         View decorView = getWindow().getDecorView();
         int uiOptions = decorView.getSystemUiVisibility();
         // Hide the navigation bar and make the layout stable.
         // so that the content doesn't resize as the navigation bar hides and shows.
-        uiOptions |= View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+        uiOptions |= View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
         decorView.setSystemUiVisibility(uiOptions);
     }
 
@@ -1317,6 +1323,9 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
     @Override
     public void onWindowFocusChanged(boolean hasWindowFocus) {
         super.onWindowFocusChanged(hasWindowFocus);
+        if (hasWindowFocus && mCanAssumeUdfps) {
+            hideNavigationBar();
+        }
         adjustEnrollViewIfOverlappedWithFooterBar();
     }
 
